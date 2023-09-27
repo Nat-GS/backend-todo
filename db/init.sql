@@ -1,33 +1,34 @@
 -- Created by Vertabelo (http://vertabelo.com)
--- Last modification date: 2023-09-25 22:36:22.01
+-- Last modification date: 2023-09-25 23:41:07.137
 
 -- tables
 -- Table: auth
 CREATE TABLE auth (
-    id_auth int  NOT NULL,
+    id_auth serial  NOT NULL,
     id_user int  NOT NULL,
-    username int  NOT NULL,
-    password int  NOT NULL,
+    username varchar(20)  NOT NULL,
+    password varchar(12)  NOT NULL,
     CONSTRAINT auth_pk PRIMARY KEY (id_auth)
 );
 
 -- Table: label
 CREATE TABLE label (
-    id_label int  NOT NULL,
-    label_name int  NOT NULL,
-    label_color int  NOT NULL,
+    id_label serial  NOT NULL,
+    label_name varchar(25)  NOT NULL,
+    label_color varchar(10)  NOT NULL,
     CONSTRAINT label_pk PRIMARY KEY (id_label)
 );
 
 -- Table: task
 CREATE TABLE task (
-    id_task int  NOT NULL,
+    id_task serial  NOT NULL,
     id_user int  NOT NULL,
-    creation_date int  NOT NULL,
-    finish_date int  NOT NULL,
-    execution_date int  NOT NULL,
-    description int  NOT NULL,
-    state int  NOT NULL,
+    creation_date timestamp  NOT NULL,
+    finish_date date  NOT NULL,
+    execution_date timestamp  NULL,
+    title varchar(40)  NOT NULL,
+    description varchar(200)  NOT NULL,
+    state boolean  NOT NULL,
     CONSTRAINT task_pk PRIMARY KEY (id_task)
 );
 
@@ -39,9 +40,9 @@ CREATE TABLE task_label (
 
 -- Table: user
 CREATE TABLE "user" (
-    id_user int  NOT NULL,
-    name int  NOT NULL,
-    gmail int  NOT NULL,
+    id_user serial  NOT NULL,
+    name varchar(50)  NOT NULL,
+    gmail varchar(50)  NOT NULL,
     CONSTRAINT user_pk PRIMARY KEY (id_user)
 );
 
