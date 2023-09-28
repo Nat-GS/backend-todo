@@ -15,10 +15,8 @@ public class TaskDto {
     @ManyToOne
     @JoinColumn(name = "id_userinfo")
     private UserinfoDto UserinfoDto;
-    @jdk.jfr.Timestamp
     Timestamp creation_date;
     Date finish_date;
-    @jdk.jfr.Timestamp
     Timestamp execution_date;
     String title;
     String description;
