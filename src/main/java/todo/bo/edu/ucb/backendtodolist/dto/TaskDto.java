@@ -1,72 +1,94 @@
 package todo.bo.edu.ucb.backendtodolist.dto;
 
+import jakarta.persistence.*;
+
 import java.security.Timestamp;
 import java.util.Date;
 
+@Entity
+@Table(name = "task")
 public class TaskDto {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    private int id_task;
+    @ManyToOne
+    @JoinColumn(name = "id_userinfo")
+    private UserinfoDto UserinfoDto;
+    @jdk.jfr.Timestamp
     Timestamp creation_date;
     Date finish_date;
+    @jdk.jfr.Timestamp
     Timestamp execution_date;
     String title;
     String description;
     Boolean state;
-    UserDto userDto;
-    LabelDto labelDto;
 
-    public TaskDto(Timestamp creation_date, Date finish_date, Timestamp execution_date, String title, String description, Boolean state, UserDto userDto, LabelDto labelDto) {
+    public TaskDto(todo.bo.edu.ucb.backendtodolist.dto.UserinfoDto userinfoDto, Timestamp creation_date, Date finish_date, Timestamp execution_date, String title, String description, Boolean state) {
+        UserinfoDto = userinfoDto;
         this.creation_date = creation_date;
         this.finish_date = finish_date;
         this.execution_date = execution_date;
         this.title = title;
         this.description = description;
         this.state = state;
-        this.userDto = userDto;
-        this.labelDto = labelDto;
     }
 
-    public Timestamp getCreation_date() { return creation_date; }
+    public TaskDto() {}
 
-    public void setCreation_date(Timestamp creation_date) { this.creation_date = creation_date; }
+    public todo.bo.edu.ucb.backendtodolist.dto.UserinfoDto getUserinfoDto() {
+        return UserinfoDto;
+    }
 
-    public Date getFinish_date() { return finish_date; }
+    public void setUserinfoDto(todo.bo.edu.ucb.backendtodolist.dto.UserinfoDto userinfoDto) {
+        UserinfoDto = userinfoDto;
+    }
 
-    public void setFinish_date(Date finish_date) { this.finish_date = finish_date; }
+    public Timestamp getCreation_date() {
+        return creation_date;
+    }
 
-    public Timestamp getExecution_date() { return execution_date; }
+    public void setCreation_date(Timestamp creation_date) {
+        this.creation_date = creation_date;
+    }
 
-    public void setExecution_date(Timestamp execution_date) { this.execution_date = execution_date; }
+    public Date getFinish_date() {
+        return finish_date;
+    }
 
-    public String getTitle() { return title; }
+    public void setFinish_date(Date finish_date) {
+        this.finish_date = finish_date;
+    }
 
-    public void setTitle(String title) { this.title = title; }
+    public Timestamp getExecution_date() {
+        return execution_date;
+    }
 
-    public String getDescription() { return description; }
+    public void setExecution_date(Timestamp execution_date) {
+        this.execution_date = execution_date;
+    }
 
-    public void setDescription(String description) { this.description = description; }
+    public String getTitle() {
+        return title;
+    }
 
-    public Boolean getState() { return state; }
+    public void setTitle(String title) {
+        this.title = title;
+    }
 
-    public void setState(Boolean state) { this.state = state; }
+    public String getDescription() {
+        return description;
+    }
 
-    public UserDto getUserDto() { return userDto; }
+    public void setDescription(String description) {
+        this.description = description;
+    }
 
-    public void setUserDto(UserDto userDto) { this.userDto = userDto; }
+    public Boolean getState() {
+        return state;
+    }
 
-    public LabelDto getLabelDto() { return labelDto; }
-
-    public void setLabelDto(LabelDto labelDto) { this.labelDto = labelDto; }
-
-    @Override
-    public String toString() {
-        return "TaskDto{" +
-                "creation_date=" + creation_date +
-                ", finish_date=" + finish_date +
-                ", execution_date=" + execution_date +
-                ", title='" + title + '\'' +
-                ", description='" + description + '\'' +
-                ", state=" + state +
-                ", userDto=" + userDto +
-                ", labelDto=" + labelDto +
-                '}';
+    public void setState(Boolean state) {
+        this.state = state;
     }
 }

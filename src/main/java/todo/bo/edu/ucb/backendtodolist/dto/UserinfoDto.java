@@ -1,32 +1,37 @@
 package todo.bo.edu.ucb.backendtodolist.dto;
 
-import java.io.Serial;
+import jakarta.persistence.*;
 
-public class UserDto {
+@Entity
+@Table (name = "userinfo")
+public class UserinfoDto {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO) //para generar automaticamente el id
+    private int id_userinfo;
     private String name;
     private String gmail;
-    public UserDto(String name, String gmail) {
+
+    public UserinfoDto(String name, String gmail) {
         this.name = name;
         this.gmail = gmail;
     }
+
+    public UserinfoDto() {}
+
     public String getName() {
         return name;
     }
+
     public void setName(String name) {
         this.name = name;
     }
+
     public String getGmail() {
         return gmail;
     }
+
     public void setGmail(String gmail) {
         this.gmail = gmail;
-    }
-
-    @Override
-    public String toString() {
-        return "UserDto{" +
-                "name='" + name + '\'' +
-                ", gmail='" + gmail + '\'' +
-                '}';
     }
 }
