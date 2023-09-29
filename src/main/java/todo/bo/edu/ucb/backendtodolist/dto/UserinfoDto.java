@@ -12,12 +12,23 @@ public class UserinfoDto {
     private String name;
     private String gmail;
 
-    public UserinfoDto(String name, String gmail) {
+    public UserinfoDto(int id_userinfo, String name, String gmail) {
+        this.id_userinfo = id_userinfo;
         this.name = name;
         this.gmail = gmail;
     }
 
-    public UserinfoDto() {}
+    public UserinfoDto() {
+
+    }
+
+    public int getId_userinfo() {
+        return id_userinfo;
+    }
+
+    public void setId_userinfo(int id_userinfo) {
+        this.id_userinfo = id_userinfo;
+    }
 
     public String getName() {
         return name;

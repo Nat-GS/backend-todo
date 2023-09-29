@@ -11,13 +11,17 @@ import todo.bo.edu.ucb.backendtodolist.dto.AuthDto;
 import java.util.List;
 
 @RestController
-@RequestMapping("/api/v1/auth/")
+@RequestMapping("/api/v1/")
 public class AuthApi {
     @Autowired
     private AuthBl authBl;
 
-    @GetMapping
-    private ResponseEntity<List<AuthDto>> getAllLabel(){
+    @GetMapping("auth/")
+    private ResponseEntity<List<AuthDto>> getAllAuth(){
+        return ResponseEntity.ok(authBl.findAll());
+    }
+    @GetMapping("auth/{user}")//hash? pide usuario? pide contraseña?
+    private ResponseEntity<List<AuthDto>> getAuthById(){
         return ResponseEntity.ok(authBl.findAll());
     }
 }

@@ -7,17 +7,19 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.data.repository.query.FluentQuery;
 import org.springframework.stereotype.Service;
+import todo.bo.edu.ucb.backendtodolist.dao.UserinfoDao;
+import todo.bo.edu.ucb.backendtodolist.dto.LabelDto;
 import todo.bo.edu.ucb.backendtodolist.dto.UserinfoDto;
-import todo.bo.edu.ucb.backendtodolist.repository.UserinfoRepository;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import java.util.function.Function;
 
 @Service
-public class UserinfoBl implements UserinfoRepository{
+public class UserinfoBl implements UserinfoDao {
     @Autowired
-    private UserinfoRepository userinfoRepository;
+    private UserinfoDao userinfoDao;
 
     @Override
     public void flush() {
@@ -26,12 +28,17 @@ public class UserinfoBl implements UserinfoRepository{
 
     @Override
     public <S extends UserinfoDto> S saveAndFlush(S entity) {
-        return userinfoRepository.saveAndFlush(entity);
+        return userinfoDao.saveAndFlush(entity);
     }
 
     @Override
     public <S extends UserinfoDto> List<S> saveAllAndFlush(Iterable<S> entities) {
         return null;
+    }
+
+    @Override
+    public void deleteInBatch(Iterable<UserinfoDto> entities) {
+        UserinfoDao.super.deleteInBatch(entities);
     }
 
     @Override
@@ -57,6 +64,17 @@ public class UserinfoBl implements UserinfoRepository{
     @Override
     public UserinfoDto getById(Integer integer) {
         return null;
+    }
+
+    public List<UserinfoDto>  getUserById(long id) {
+        List<UserinfoDto> userAnswer = new ArrayList<>();
+        List<UserinfoDto> user = userinfoDao.findAll();
+        for (int i=0; i<user.size(); i++){
+            if(user.get(i).getId_userinfo()==id){
+                userAnswer.add(user.get(i));
+            }
+        }
+        return userAnswer;
     }
 
     @Override
@@ -121,7 +139,7 @@ public class UserinfoBl implements UserinfoRepository{
 
     @Override
     public List<UserinfoDto> findAll() {
-        return userinfoRepository.findAll();
+        return userinfoDao.findAll();
     }
 
     @Override

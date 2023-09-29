@@ -15,8 +15,7 @@ sudo docker run --name postgres-todo -e POSTGRES_USER=postgres -e POSTGRES_PASSW
 ```
 sudo docker exec -it postgres-todo psql -U postgres -d todo_list
 ```
-4. Copiar el contenido de la carpeta db/init.sql
-5. Para borrar el contenedor
+4. Para borrar el contenedor
 ```
 sudo docker stop postgres-todo
 ```
