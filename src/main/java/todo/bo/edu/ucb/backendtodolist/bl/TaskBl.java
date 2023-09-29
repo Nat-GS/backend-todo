@@ -7,26 +7,31 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.data.repository.query.FluentQuery;
 import org.springframework.stereotype.Service;
+import todo.bo.edu.ucb.backendtodolist.dao.TaskDao;
+import todo.bo.edu.ucb.backendtodolist.dto.LabelDto;
 import todo.bo.edu.ucb.backendtodolist.dto.TaskDto;
-import todo.bo.edu.ucb.backendtodolist.repository.TaskRepository;
 
 import java.util.List;
 import java.util.Optional;
 import java.util.function.Function;
 
 @Service
-public class TaskBl implements TaskRepository{
+public class TaskBl implements TaskDao {
     @Autowired
-    private TaskRepository taskRepository;
+    private TaskDao taskDao;
 
     @Override
     public void flush() {
 
     }
 
+    public TaskDto create (TaskDto taskDto){
+        return taskDao.save(taskDto);
+    }
+
     @Override
     public <S extends TaskDto> S saveAndFlush(S entity) {
-        return taskRepository.saveAndFlush(entity);
+        return taskDao.saveAndFlush(entity);
     }
 
     @Override
@@ -71,7 +76,7 @@ public class TaskBl implements TaskRepository{
 
     @Override
     public <S extends TaskDto> List<S> findAll(Example<S> example) {
-        return taskRepository.findAll(example);
+        return taskDao.findAll(example);
     }
 
     @Override
@@ -101,7 +106,7 @@ public class TaskBl implements TaskRepository{
 
     @Override
     public <S extends TaskDto> S save(S entity) {
-        return taskRepository.save(entity);
+        return taskDao.save(entity);
     }
 
     @Override
@@ -121,7 +126,7 @@ public class TaskBl implements TaskRepository{
 
     @Override
     public List<TaskDto> findAll() {
-        return taskRepository.findAll();
+        return taskDao.findAll();
     }
 
     @Override

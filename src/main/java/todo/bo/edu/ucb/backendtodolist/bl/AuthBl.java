@@ -7,17 +7,17 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.data.repository.query.FluentQuery;
 import org.springframework.stereotype.Service;
+import todo.bo.edu.ucb.backendtodolist.dao.AuthDao;
 import todo.bo.edu.ucb.backendtodolist.dto.AuthDto;
-import todo.bo.edu.ucb.backendtodolist.repository.AuthRepository;
 
 import java.util.List;
 import java.util.Optional;
 import java.util.function.Function;
 
 @Service
-public class AuthBl implements AuthRepository{
+public class AuthBl implements AuthDao {
     @Autowired
-    private AuthRepository authRepository;
+    private AuthDao authDao;
 
     @Override
     public void flush() {
@@ -121,7 +121,7 @@ public class AuthBl implements AuthRepository{
 
     @Override
     public List<AuthDto> findAll() {
-        return authRepository.findAll();
+        return authDao.findAll();
     }
 
     @Override

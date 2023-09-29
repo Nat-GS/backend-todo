@@ -1,6 +1,8 @@
 package todo.bo.edu.ucb.backendtodolist.bl;
 
+import jakarta.persistence.EntityNotFoundException;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.dao.EmptyResultDataAccessException;
 import org.springframework.data.domain.Example;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -8,25 +10,57 @@ import org.springframework.data.domain.Sort;
 import org.springframework.data.repository.query.FluentQuery;
 import org.springframework.stereotype.Service;
 import todo.bo.edu.ucb.backendtodolist.dto.LabelDto;
-import todo.bo.edu.ucb.backendtodolist.repository.LabelRepository;
+import todo.bo.edu.ucb.backendtodolist.dao.LabelDao;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import java.util.function.Function;
 
+
 @Service
-public class LabelBl implements LabelRepository {
+public class LabelBl implements LabelDao {
     @Autowired
-    private LabelRepository labelRepository;
+    private LabelDao labelDao;
 
     @Override
     public void flush() {
 
     }
+    @Override
+    public List<LabelDto> findAll() {
+        return labelDao.findAll();
+    }
 
+    public List<LabelDto> findAllByUserinfo(long id){
+        List<LabelDto> labelAnswer = new ArrayList<>();
+        List<LabelDto> label = labelDao.findAll();
+        for (int i=0; i<label.size(); i++){
+            if(label.get(i).getUserinfoDto().getId_userinfo()==id){
+                labelAnswer.add(label.get(i));
+            }
+        }
+        return labelAnswer;
+    }
+
+    public void updateLabel(Integer id, String newName, String newColor) {
+        Optional<LabelDto> labelOptional = labelDao.findById(id);
+        if (labelOptional.isPresent()) {
+            LabelDto labelDto = labelOptional.get();
+            if (newName != null) {
+                labelDto.setLabel_name(newName);
+            }
+            if (newColor != null) {
+                labelDto.setLabel_color(newColor);
+            }
+            labelDao.save(labelDto);
+        } else {
+            throw new EntityNotFoundException("No se encontró ninguna etiqueta con el ID proporcionado: " + id);
+        }
+    }
     @Override
     public <S extends LabelDto> S saveAndFlush(S entity) {
-        return labelRepository.saveAndFlush(entity);
+        return labelDao.saveAndFlush(entity);
     }
 
     @Override
@@ -101,7 +135,11 @@ public class LabelBl implements LabelRepository {
 
     @Override
     public <S extends LabelDto> S save(S entity) {
-        return labelRepository.save(entity);
+        return labelDao.save(entity);
+    }
+
+    public LabelDto create (LabelDto labelDto){
+        return labelDao.save(labelDto);
     }
 
     @Override
@@ -119,10 +157,7 @@ public class LabelBl implements LabelRepository {
         return false;
     }
 
-    @Override
-    public List<LabelDto> findAll() {
-        return labelRepository.findAll();
-    }
+
 
     @Override
     public List<LabelDto> findAllById(Iterable<Integer> integers) {
@@ -135,13 +170,21 @@ public class LabelBl implements LabelRepository {
     }
 
     @Override
-    public void deleteById(Integer integer) {
+    public void deleteById(Integer id) {
+        System.out.println("Deleting label with ID: " + id);
 
+        try {
+            labelDao.deleteById(id);
+            System.out.println("Label deleted successfully.");
+        } catch (EmptyResultDataAccessException e) {
+            throw new EntityNotFoundException("No se encontró ninguna etiqueta con el ID proporcionado: " + id);
+        }
     }
+
 
     @Override
     public void delete(LabelDto entity) {
-        labelRepository.delete(entity);
+        labelDao.delete(entity);
     }
 
     @Override

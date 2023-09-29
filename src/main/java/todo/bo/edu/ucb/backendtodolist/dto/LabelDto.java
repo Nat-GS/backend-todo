@@ -7,20 +7,31 @@ import jakarta.persistence.*;
 public class LabelDto {
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
-    private int id_label;
+    private Integer id_label;
     String label_name;
     String label_color;
     @ManyToOne
     @JoinColumn(name = "id_userinfo")
     UserinfoDto userinfoDto;
 
-    public LabelDto(String label_name, String label_color, UserinfoDto userinfoDto) {
+    public LabelDto(int id_label, String label_name, String label_color, UserinfoDto userinfoDto) {
+        this.id_label = id_label;
         this.label_name = label_name;
         this.label_color = label_color;
         this.userinfoDto = userinfoDto;
     }
 
-    public LabelDto() {}
+    public LabelDto() {
+
+    }
+
+    public int getId_label() {
+        return id_label;
+    }
+
+    public void setId_label(int id_label) {
+        this.id_label = id_label;
+    }
 
     public String getLabel_name() {
         return label_name;

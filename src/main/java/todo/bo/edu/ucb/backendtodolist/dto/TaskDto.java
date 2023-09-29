@@ -14,7 +14,10 @@ public class TaskDto {
     private int id_task;
     @ManyToOne
     @JoinColumn(name = "id_userinfo")
-    private UserinfoDto UserinfoDto;
+    private UserinfoDto userinfoDto;
+    @ManyToOne
+    @JoinColumn(name = "id_label")
+    private LabelDto labelDto;
     Timestamp creation_date;
     Date finish_date;
     Timestamp execution_date;
@@ -22,8 +25,10 @@ public class TaskDto {
     String description;
     Boolean state;
 
-    public TaskDto(todo.bo.edu.ucb.backendtodolist.dto.UserinfoDto userinfoDto, Timestamp creation_date, Date finish_date, Timestamp execution_date, String title, String description, Boolean state) {
-        UserinfoDto = userinfoDto;
+    public TaskDto(int id_task, UserinfoDto userinfoDto, LabelDto labelDto, Timestamp creation_date, Date finish_date, Timestamp execution_date, String title, String description, Boolean state) {
+        this.id_task = id_task;
+        this.userinfoDto = userinfoDto;
+        this.labelDto = labelDto;
         this.creation_date = creation_date;
         this.finish_date = finish_date;
         this.execution_date = execution_date;
@@ -32,14 +37,28 @@ public class TaskDto {
         this.state = state;
     }
 
-    public TaskDto() {}
+    public TaskDto() {
 
-    public todo.bo.edu.ucb.backendtodolist.dto.UserinfoDto getUserinfoDto() {
-        return UserinfoDto;
     }
 
-    public void setUserinfoDto(todo.bo.edu.ucb.backendtodolist.dto.UserinfoDto userinfoDto) {
-        UserinfoDto = userinfoDto;
+    public int getId_task() {
+        return id_task;
+    }
+
+    public UserinfoDto getUserinfoDto() {
+        return userinfoDto;
+    }
+
+    public void setUserinfoDto(UserinfoDto userinfoDto) {
+        this.userinfoDto = userinfoDto;
+    }
+
+    public LabelDto getLabelDto() {
+        return labelDto;
+    }
+
+    public void setLabelDto(LabelDto labelDto) {
+        this.labelDto = labelDto;
     }
 
     public Timestamp getCreation_date() {
