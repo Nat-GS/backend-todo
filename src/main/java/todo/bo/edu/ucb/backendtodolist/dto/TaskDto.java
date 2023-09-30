@@ -39,6 +39,10 @@ public class TaskDto {
         this.state = state;
     }
 
+    public TaskDto() {
+
+    }
+
     public Long getId_task() {
         return id_task;
     }
