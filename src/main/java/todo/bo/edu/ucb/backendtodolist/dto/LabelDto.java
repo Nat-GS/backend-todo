@@ -8,8 +8,10 @@ public class LabelDto {
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
     private Integer id_label;
-    String label_name;
-    String label_color;
+
+
+    private String label_name;
+    private String label_color;
     @ManyToOne
     @JoinColumn(name = "id_userinfo")
     UserinfoDto userinfoDto;
@@ -27,10 +29,6 @@ public class LabelDto {
 
     public int getId_label() {
         return id_label;
-    }
-
-    public void setId_label(int id_label) {
-        this.id_label = id_label;
     }
 
     public String getLabel_name() {

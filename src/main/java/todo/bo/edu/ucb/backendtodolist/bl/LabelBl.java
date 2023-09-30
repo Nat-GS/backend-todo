@@ -1,6 +1,8 @@
 package todo.bo.edu.ucb.backendtodolist.bl;
 
 import jakarta.persistence.EntityNotFoundException;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.dao.EmptyResultDataAccessException;
 import org.springframework.data.domain.Example;
@@ -22,6 +24,7 @@ import java.util.function.Function;
 public class LabelBl implements LabelDao {
     @Autowired
     private LabelDao labelDao;
+    private static final Logger log = LoggerFactory.getLogger(TaskBl.class);
 
     @Override
     public void flush() {
@@ -44,13 +47,17 @@ public class LabelBl implements LabelDao {
     }
 
     public void updateLabel(Integer id, String newName, String newColor) {
+        log.info("Buscando si el valor esta presente");
         Optional<LabelDto> labelOptional = labelDao.findById(id);
         if (labelOptional.isPresent()) {
+            log.info("Valor presente");
             LabelDto labelDto = labelOptional.get();
             if (newName != null) {
+                log.warn("Se esta cambiando el nombre");
                 labelDto.setLabel_name(newName);
             }
             if (newColor != null) {
+                log.warn("Se esta cambiando el color");
                 labelDto.setLabel_color(newColor);
             }
             labelDao.save(labelDto);
@@ -138,8 +145,10 @@ public class LabelBl implements LabelDao {
         return labelDao.save(entity);
     }
 
-    public LabelDto create (LabelDto labelDto){
-        return labelDao.save(labelDto);
+    public boolean create (LabelDto labelDto){
+        log.info("funcion de guardado de datos");
+        labelDto = labelDao.save(labelDto);
+        return labelDto != null;
     }
 
     @Override

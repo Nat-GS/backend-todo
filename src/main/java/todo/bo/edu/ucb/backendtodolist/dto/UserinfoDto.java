@@ -26,10 +26,6 @@ public class UserinfoDto {
         return id_userinfo;
     }
 
-    public void setId_userinfo(int id_userinfo) {
-        this.id_userinfo = id_userinfo;
-    }
-
     public String getName() {
         return name;
     }

@@ -1,5 +1,6 @@
 package todo.bo.edu.ucb.backendtodolist.dto;
 
+import jakarta.annotation.Nullable;
 import jakarta.persistence.*;
 
 import java.security.Timestamp;
@@ -8,24 +9,27 @@ import java.util.Date;
 @Entity
 @Table(name = "task")
 public class TaskDto {
-
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
-    private int id_task;
+    private Long id_task;
+    
     @ManyToOne
     @JoinColumn(name = "id_userinfo")
     private UserinfoDto userinfoDto;
+
     @ManyToOne
     @JoinColumn(name = "id_label")
     private LabelDto labelDto;
-    Timestamp creation_date;
-    Date finish_date;
-    Timestamp execution_date;
-    String title;
-    String description;
-    Boolean state;
+    private Timestamp creation_date;
+    private Date finish_date;
 
-    public TaskDto(int id_task, UserinfoDto userinfoDto, LabelDto labelDto, Timestamp creation_date, Date finish_date, Timestamp execution_date, String title, String description, Boolean state) {
+    @Column(nullable = true)
+    private Timestamp execution_date;
+    private String title;
+    private String description;
+    private Boolean state;
+
+    public TaskDto(Long id_task, UserinfoDto userinfoDto, LabelDto labelDto, Timestamp creation_date, Date finish_date, Timestamp execution_date, String title, String description, Boolean state) {
         this.id_task = id_task;
         this.userinfoDto = userinfoDto;
         this.labelDto = labelDto;
@@ -41,7 +45,7 @@ public class TaskDto {
 
     }
 
-    public int getId_task() {
+    public Long getId_task() {
         return id_task;
     }
 
