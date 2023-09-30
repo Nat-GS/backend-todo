@@ -2,3 +2,31 @@ GET http://localhost:8080/api/v1/task/
 
 ###
 GET http://localhost:8080/api/v1/task/user/1/task/
+
+###
+POST http://localhost:8080/api/v1/task/
+Content-Type: application/json
+
+{
+  "userinfoDto": {
+    "id_userinfo": 1
+  },
+  "labelDto": {
+    "id_label": 2
+  },
+  "creation_date": "2023-09-30 21:00",
+  "finish_date": "2023-10-05",
+  "execution_date": null,
+  "title": "Comprar comida",
+  "descripcion": "Comprar 3 tomates y una lechuga",
+  "state": false
+
+}
+
+###
+PUT http://localhost:8080/api/v1/task/task/1
+Content-Type: application/json
+
+{
+  "state": true
+}

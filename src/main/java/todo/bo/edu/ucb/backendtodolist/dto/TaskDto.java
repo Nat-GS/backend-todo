@@ -12,11 +12,9 @@ public class TaskDto {
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
     private Long id_task;
-    
     @ManyToOne
     @JoinColumn(name = "id_userinfo")
     private UserinfoDto userinfoDto;
-
     @ManyToOne
     @JoinColumn(name = "id_label")
     private LabelDto labelDto;
@@ -24,12 +22,12 @@ public class TaskDto {
     private Date finish_date;
 
     @Column(nullable = true)
-    private Timestamp execution_date;
+    private Long execution_date;
     private String title;
     private String description;
     private Boolean state;
 
-    public TaskDto(Long id_task, UserinfoDto userinfoDto, LabelDto labelDto, Timestamp creation_date, Date finish_date, Timestamp execution_date, String title, String description, Boolean state) {
+    public TaskDto(Long id_task, UserinfoDto userinfoDto, LabelDto labelDto, Timestamp creation_date, Date finish_date, Long execution_date, String title, String description, Boolean state) {
         this.id_task = id_task;
         this.userinfoDto = userinfoDto;
         this.labelDto = labelDto;
@@ -39,10 +37,6 @@ public class TaskDto {
         this.title = title;
         this.description = description;
         this.state = state;
-    }
-
-    public TaskDto() {
-
     }
 
     public Long getId_task() {
@@ -81,11 +75,11 @@ public class TaskDto {
         this.finish_date = finish_date;
     }
 
-    public Timestamp getExecution_date() {
+    public Long getExecution_date() {
         return execution_date;
     }
 
-    public void setExecution_date(Timestamp execution_date) {
+    public void setExecution_date(Long execution_date) {
         this.execution_date = execution_date;
     }
 

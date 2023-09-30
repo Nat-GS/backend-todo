@@ -5,6 +5,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import todo.bo.edu.ucb.backendtodolist.bl.TaskBl;
+import todo.bo.edu.ucb.backendtodolist.dto.LabelDto;
 import todo.bo.edu.ucb.backendtodolist.dto.TaskDto;
 
 import java.net.URI;
@@ -48,6 +49,21 @@ public class TaskApi {
             return ResponseEntity.created(new URI("/api/v1/task/" + tasksaved.getId_task())).body(tasksaved);
         }catch (Exception e){
             return ResponseEntity.status(HttpStatus.BAD_REQUEST).build();
+        }
+    }
+
+    @PutMapping("task/{id}")
+    public ResponseEntity<Void> updateLabel(
+            @PathVariable("id") int id,
+            @RequestBody TaskDto updatedTask) {
+        try {
+            log.info("Invocando a la funcion update del task");
+            taskBl.updateState(id, updatedTask.getState());
+            log.info("Actualizacion en orden");
+            return ResponseEntity.ok().build();
+        } catch (Exception e) {
+            log.error("Error: "+e);
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
         }
     }
 
