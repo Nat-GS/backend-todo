@@ -1,0 +1,6 @@
+GET http://localhost:8080/api/v1/auth/
+
+###
+POST http://localhost:8080/api/v1/auth/
+Content-Type: application/x-www-form-urlencoded
+username=selena123&password=1180
