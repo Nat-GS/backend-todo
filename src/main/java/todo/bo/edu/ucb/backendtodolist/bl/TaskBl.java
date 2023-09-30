@@ -1,5 +1,6 @@
 package todo.bo.edu.ucb.backendtodolist.bl;
 
+import jakarta.persistence.EntityNotFoundException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Example;
 import org.springframework.data.domain.Page;
@@ -8,8 +9,10 @@ import org.springframework.data.domain.Sort;
 import org.springframework.data.repository.query.FluentQuery;
 import org.springframework.stereotype.Service;
 import todo.bo.edu.ucb.backendtodolist.dao.TaskDao;
+import todo.bo.edu.ucb.backendtodolist.dto.LabelDto;
 import todo.bo.edu.ucb.backendtodolist.dto.TaskDto;
 
+import java.security.Timestamp;
 import java.util.*;
 import java.util.function.Function;
 import java.util.stream.Collectors;
@@ -38,6 +41,26 @@ public class TaskBl implements TaskDao {
             log.error("Error:"+e);
         }
         return taskDao.findAll();
+    }
+
+    public void updateState(Integer id, Boolean state) {
+        log.info("Buscando si el valor esta presente");
+        Optional<TaskDto> taskOptional = taskDao.findById(id);
+        if (taskOptional.isPresent()) {
+            log.info("Valor presente");
+            TaskDto taskDto = taskOptional.get();
+            if (state != false) {
+                log.warn("Se esta cambiando el estado del task");
+                long currentTimeMillis = System.currentTimeMillis();
+                log.info("Timestamp obtenido: "+ currentTimeMillis);
+
+                taskDto.setState(true);
+                taskDto.setExecution_date(currentTimeMillis);
+            }
+            taskDao.save(taskDto);
+        } else {
+            throw new EntityNotFoundException("No se encontró ningun task con el ID proporcionado: " + id);
+        }
     }
 
     @Override
