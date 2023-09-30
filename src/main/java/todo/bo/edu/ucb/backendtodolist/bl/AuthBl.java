@@ -23,6 +23,19 @@ public class AuthBl implements AuthDao {
     public void flush() {
 
     }
+    public boolean authenticateUser(String username, String password) {
+        AuthDto authDto = authDao.findByUsername(username);
+        return authDto != null && authDto.getPassword().equals(password);
+    }
+
+    public List<AuthDto> findAll() {
+        return authDao.findAll();
+    }
+
+    public AuthDto createUser(AuthDto newUser) {
+        return authDao.save(newUser);
+    }
+
 
     @Override
     public <S extends AuthDto> S saveAndFlush(S entity) {
@@ -119,10 +132,6 @@ public class AuthBl implements AuthDao {
         return false;
     }
 
-    @Override
-    public List<AuthDto> findAll() {
-        return authDao.findAll();
-    }
 
     @Override
     public List<AuthDto> findAllById(Iterable<Integer> integers) {
@@ -166,6 +175,11 @@ public class AuthBl implements AuthDao {
 
     @Override
     public Page<AuthDto> findAll(Pageable pageable) {
+        return null;
+    }
+
+    @Override
+    public AuthDto findByUsername(String username) {
         return null;
     }
 }

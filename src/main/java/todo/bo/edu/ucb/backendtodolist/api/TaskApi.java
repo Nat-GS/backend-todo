@@ -5,24 +5,43 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import todo.bo.edu.ucb.backendtodolist.bl.TaskBl;
-import todo.bo.edu.ucb.backendtodolist.dto.LabelDto;
 import todo.bo.edu.ucb.backendtodolist.dto.TaskDto;
 
 import java.net.URI;
 import java.util.*;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
 @RestController
-@RequestMapping("/api/v1/")
+@RequestMapping("/api/v1/task/")
 public class TaskApi {
     @Autowired
     private TaskBl taskBl;
+    private static final Logger log = LoggerFactory.getLogger(TaskApi.class);
 
-    @GetMapping("task/")
-    private ResponseEntity<List<TaskDto>> getAllTask(){
+    @GetMapping
+    public ResponseEntity<List<TaskDto>> getAllTask(){
+        log.info("Se devuelve una lista de tasks");
         return ResponseEntity.ok(taskBl.findAll());
     }
+    @GetMapping("user/{id}/task/")
+    private ResponseEntity<List<TaskDto>> getTaskByUserId(@PathVariable("id") int idUser){
+        try {
+            log.info("Se devolvera una lista de tasks segun id del user");
+            if(taskBl.findAllTaskByUserinfo(idUser).size()==0){
+                log.warn("No hay datos en la tabla task");
+                return null;
+            }
+            return ResponseEntity.ok(taskBl.findAllTaskByUserinfo(idUser));
+        }catch (Exception e){
+            log.error("Error"+e);
+        }
+        log.info("No se encontro ningun registro");
+        return null;
+    }
 
-    @PostMapping("task/")
+    @PostMapping
     public ResponseEntity<TaskDto> saveNewLabel(@RequestBody TaskDto taskDto){ //Ingresar nuevo task
         try {
             TaskDto tasksaved = taskBl.create(taskDto);
