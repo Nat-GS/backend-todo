@@ -10,3 +10,5 @@ insert into label(id_label,label_name,label_color,id_userinfo)
 values(1,'casa','verde',1),
       (2,'trabajo','azul',1),
       (3,'casa','morado',2);
+
+insert into task()

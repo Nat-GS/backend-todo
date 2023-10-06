@@ -15,13 +15,13 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 @RestController
-@RequestMapping("/api/v1/task/")
+@RequestMapping("/api/v1/")
 public class TaskApi {
     @Autowired
     private TaskBl taskBl;
     private static final Logger log = LoggerFactory.getLogger(TaskApi.class);
 
-    @GetMapping
+    @GetMapping("task/")
     public ResponseEntity<List<TaskDto>> getAllTask(){
         log.info("Se devuelve una lista de tasks");
         return ResponseEntity.ok(taskBl.findAll());

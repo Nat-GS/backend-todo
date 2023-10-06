@@ -22,12 +22,12 @@ public class TaskDto {
     private Date finish_date;
 
     @Column(nullable = true)
-    private Long execution_date;
+    private Date execution_date;
     private String title;
     private String description;
     private Boolean state;
 
-    public TaskDto(Long id_task, UserinfoDto userinfoDto, LabelDto labelDto, Timestamp creation_date, Date finish_date, Long execution_date, String title, String description, Boolean state) {
+    public TaskDto(Long id_task, UserinfoDto userinfoDto, LabelDto labelDto, Timestamp creation_date, Date finish_date, Date execution_date, String title, String description, Boolean state) {
         this.id_task = id_task;
         this.userinfoDto = userinfoDto;
         this.labelDto = labelDto;
@@ -79,11 +79,11 @@ public class TaskDto {
         this.finish_date = finish_date;
     }
 
-    public Long getExecution_date() {
+    public Date getExecution_date() {
         return execution_date;
     }
 
-    public void setExecution_date(Long execution_date) {
+    public void setExecution_date(Date execution_date) {
         this.execution_date = execution_date;
     }
 
