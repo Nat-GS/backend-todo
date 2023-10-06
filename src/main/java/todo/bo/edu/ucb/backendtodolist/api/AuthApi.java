@@ -18,8 +18,11 @@ public class AuthApi {
     private ResponseEntity<List<AuthDto>> getAllAuth(){
         return ResponseEntity.ok(authBl.findAll());
     }
+
     @PostMapping
-    public ResponseEntity<String> authenticate(@RequestParam String username, @RequestParam String password) {
+    public ResponseEntity<String> authenticate(@RequestBody AuthDto authDto) {
+        String username = authDto.getUsername();
+        String password = authDto.getPassword();
         boolean isAuthenticated = authBl.authenticateUser(username, password);
         if (isAuthenticated) {
             return ResponseEntity.ok("Authentication successful");
@@ -27,5 +30,4 @@ public class AuthApi {
             return ResponseEntity.status(401).body("Authentication failed");
         }
     }
-
 }

@@ -44,22 +44,24 @@ public class TaskBl implements TaskDao {
     }
 
     public void updateState(Integer id, Boolean state) {
-        log.info("Buscando si el valor esta presente");
+        log.info("Buscando si el valor está presente");
         Optional<TaskDto> taskOptional = taskDao.findById(id);
         if (taskOptional.isPresent()) {
             log.info("Valor presente");
             TaskDto taskDto = taskOptional.get();
-            if (state != false) {
-                log.warn("Se esta cambiando el estado del task");
-                long currentTimeMillis = System.currentTimeMillis();
-                log.info("Timestamp obtenido: "+ currentTimeMillis);
+            if (taskDto.getState() != state) {
+                log.warn("Se está cambiando el estado del task");
+                taskDto.setState(state);
 
-                taskDto.setState(true);
-                taskDto.setExecution_date(currentTimeMillis);
+                if (state) {
+                    // Si el estado es true, establece la fecha de ejecución actual
+                    Date executionDate = new Date();  // Obtiene la fecha y hora actual
+                    taskDto.setExecution_date(executionDate);
+                }
             }
             taskDao.save(taskDto);
         } else {
-            throw new EntityNotFoundException("No se encontró ningun task con el ID proporcionado: " + id);
+            throw new EntityNotFoundException("No se encontró ningún task con el ID proporcionado: " + id);
         }
     }
 
