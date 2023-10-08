@@ -26,7 +26,7 @@ public class TaskApi {
         return taskBl.getAllTasks();
     }
 
-    @GetMapping("/user/{id}/task")  // Modified the endpoint for better clarity
+    @GetMapping("/user/{id}/task/")  // Modified the endpoint for better clarity
     public ResponseEntity<List<TaskDto>> getTaskByUserId(@PathVariable("id") int idUser) {
         try {
             log.info("Se devolvera una lista de tasks segun id del user");
