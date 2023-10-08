@@ -1,5 +1,7 @@
 package todo.bo.edu.ucb.backendtodolist.api;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -13,6 +15,7 @@ import java.util.List;
 public class AuthApi {
     @Autowired
     private AuthBl authBl;
+    private static final Logger log = LoggerFactory.getLogger(TaskApi.class);
 
     @GetMapping
     private ResponseEntity<List<AuthDto>> getAllAuth(){
@@ -20,14 +23,16 @@ public class AuthApi {
     }
 
     @PostMapping
-    public ResponseEntity<String> authenticate(@RequestBody AuthDto authDto) {
+    public ResponseEntity<Integer> authenticate(@RequestBody AuthDto authDto) {
         String username = authDto.getUsername();
         String password = authDto.getPassword();
-        boolean isAuthenticated = authBl.authenticateUser(username, password);
-        if (isAuthenticated) {
-            return ResponseEntity.ok("Authentication successful");
+        int isAuthenticated = authBl.authenticateUser(username, password);
+        if (isAuthenticated != -1) {
+            log.info("Authentication successful");
+            return ResponseEntity.ok(isAuthenticated);
         } else {
-            return ResponseEntity.status(401).body("Authentication failed");
+            log.warn("Authentication failed");
+            return ResponseEntity.status(401).body(-1);
         }
     }
 }

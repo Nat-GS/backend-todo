@@ -1,9 +1,8 @@
 package todo.bo.edu.ucb.backendtodolist.dto;
 
-import jakarta.annotation.Nullable;
+import com.fasterxml.jackson.annotation.JsonFormat;
 import jakarta.persistence.*;
 
-import java.security.Timestamp;
 import java.util.Date;
 
 @Entity
@@ -11,23 +10,25 @@ import java.util.Date;
 public class TaskDto {
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
-    private Long id_task;
+    private Integer id_task;
     @ManyToOne
     @JoinColumn(name = "id_userinfo")
     private UserinfoDto userinfoDto;
     @ManyToOne
     @JoinColumn(name = "id_label")
     private LabelDto labelDto;
-    private Timestamp creation_date;
+    @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
+    private Date creation_date;
+    @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
     private Date finish_date;
-
+    @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
     @Column(nullable = true)
     private Date execution_date;
     private String title;
     private String description;
     private Boolean state;
 
-    public TaskDto(Long id_task, UserinfoDto userinfoDto, LabelDto labelDto, Timestamp creation_date, Date finish_date, Date execution_date, String title, String description, Boolean state) {
+    public TaskDto(Integer id_task, UserinfoDto userinfoDto, LabelDto labelDto, Date creation_date, Date finish_date, Date execution_date, String title, String description, Boolean state) {
         this.id_task = id_task;
         this.userinfoDto = userinfoDto;
         this.labelDto = labelDto;
@@ -43,7 +44,7 @@ public class TaskDto {
 
     }
 
-    public Long getId_task() {
+    public Integer getId_task() {
         return id_task;
     }
 
@@ -63,11 +64,11 @@ public class TaskDto {
         this.labelDto = labelDto;
     }
 
-    public Timestamp getCreation_date() {
+    public Date getCreation_date() {
         return creation_date;
     }
 
-    public void setCreation_date(Timestamp creation_date) {
+    public void setCreation_date(Date creation_date) {
         this.creation_date = creation_date;
     }
 

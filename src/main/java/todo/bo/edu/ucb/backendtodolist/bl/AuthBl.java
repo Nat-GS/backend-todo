@@ -1,5 +1,7 @@
 package todo.bo.edu.ucb.backendtodolist.bl;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Example;
 import org.springframework.data.domain.Page;
@@ -9,6 +11,7 @@ import org.springframework.data.repository.query.FluentQuery;
 import org.springframework.stereotype.Service;
 import todo.bo.edu.ucb.backendtodolist.dao.AuthDao;
 import todo.bo.edu.ucb.backendtodolist.dto.AuthDto;
+import todo.bo.edu.ucb.backendtodolist.dto.UserinfoDto;
 
 import java.util.List;
 import java.util.Optional;
@@ -18,14 +21,23 @@ import java.util.function.Function;
 public class AuthBl implements AuthDao {
     @Autowired
     private AuthDao authDao;
+    private static final Logger log = LoggerFactory.getLogger(TaskBl.class);
 
     @Override
     public void flush() {
 
     }
-    public boolean authenticateUser(String username, String password) {
+    public Integer authenticateUser(String username, String password) {
+        // Buscar el AuthDto correspondiente al username
         AuthDto authDto = authDao.findByUsername(username);
-        return authDto != null && authDto.getPassword().equals(password);
+
+        if (authDto != null && authDto.getPassword().equals(password)) {
+            log.info("Autenticación exitosa");
+            return authDto.getUserinfoDto().getId_userinfo();
+        } else {
+            log.warn("Autenticación fallida");
+            return -1;
+        }
     }
 
     public List<AuthDto> findAll() {

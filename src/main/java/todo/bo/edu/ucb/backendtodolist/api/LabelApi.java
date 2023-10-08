@@ -32,27 +32,26 @@ public class LabelApi {
     }
 
     @PostMapping("labels/")
-    public ResponseEntity<String> saveNewLabel(@RequestBody LabelDto labelDto) {
+    public ResponseEntity<LabelDto> saveNewLabel(@RequestBody LabelDto labelDto) {
         try {
             log.info("Llama al método para crear un nuevo label");
             boolean labelSaved = labelBl.create(labelDto);
             if(labelSaved){
                 LabelDto labelSaving = labelBl.save(labelDto);
                 log.info("Devuelve una respuesta con el label creado y su ubicación");
-                ResponseEntity
+                return ResponseEntity
                         .created(new URI("/api/v1/labels/" + labelSaving.getId_label()))
-                        .body(labelSaved);
-                return ResponseEntity.ok("New Label successful");
+                        .body(labelSaving);
             }
             else{
-                return ResponseEntity.status(401).body("Label register failed");
+                return ResponseEntity.status(401).body(null);  // Or return an appropriate error response
             }
-
         } catch (Exception e) {
-            log.error("Error: "+e);
+            log.error("Error: " + e);
             return ResponseEntity.status(HttpStatus.BAD_REQUEST).build();
         }
     }
+
 
     @DeleteMapping("label/{id}")
     public ResponseEntity<Void> deleteLabel(@PathVariable("id") Integer idlabel){

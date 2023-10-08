@@ -9,10 +9,10 @@ import org.springframework.data.domain.Sort;
 import org.springframework.data.repository.query.FluentQuery;
 import org.springframework.stereotype.Service;
 import todo.bo.edu.ucb.backendtodolist.dao.TaskDao;
-import todo.bo.edu.ucb.backendtodolist.dto.LabelDto;
 import todo.bo.edu.ucb.backendtodolist.dto.TaskDto;
 
-import java.security.Timestamp;
+import java.text.ParseException;
+import java.text.SimpleDateFormat;
 import java.util.*;
 import java.util.function.Function;
 import java.util.stream.Collectors;
@@ -31,17 +31,41 @@ public class TaskBl implements TaskDao {
     public void flush() {
 
     }
+    public List<TaskDto> getAllTasks() {
+        log.info("Se esta buscando tasks");
+        return taskDao.findAll();
+    }
 
     @Override
     public List<TaskDto> findAll() {
-        try{
-            log.info("Se esta buscando tasks");
-            return taskDao.findAll();
-        }catch (Exception e){
-            log.error("Error:"+e);
+        log.info("Se está buscando tasks");
+        List<TaskDto> tasks = taskDao.findAll();
+
+        // Formatea la fecha en cada TaskDto
+        for (TaskDto taskDto : tasks) {
+            Date executionDate = taskDto.getExecution_date();
+            String formattedExecutionDate = formatDate(executionDate);
+
+            // Convierte la fecha formateada de String a Date
+            try {
+                SimpleDateFormat dateFormat = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
+                executionDate = dateFormat.parse(formattedExecutionDate);
+                taskDto.setExecution_date(executionDate); // Almacena la fecha formateada
+            } catch (ParseException e) {
+                log.error("Error al convertir la fecha: " + e.getMessage());
+            }
         }
-        return taskDao.findAll();
+
+        return tasks;
     }
+
+    // Método para formatear la fecha
+    private String formatDate(Date date) {
+        // Formatea la fecha y hora según tu preferencia (por ejemplo, "yyyy-MM-dd HH:mm:ss")
+        SimpleDateFormat dateFormat = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
+        return dateFormat.format(date);
+    }
+
 
     public void updateState(Integer id, Boolean state) {
         log.info("Buscando si el valor está presente");
@@ -54,8 +78,7 @@ public class TaskBl implements TaskDao {
                 taskDto.setState(state);
 
                 if (state) {
-                    // Si el estado es true, establece la fecha de ejecución actual
-                    Date executionDate = new Date();  // Obtiene la fecha y hora actual
+                    Date executionDate = new Date();
                     taskDto.setExecution_date(executionDate);
                 }
             }
@@ -223,4 +246,5 @@ public class TaskBl implements TaskDao {
             throw new RuntimeException("Failed to create task.");
         }
     }
+
 }
